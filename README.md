@@ -1,174 +1,246 @@
 # Epure 1.0 Beta
 
-Epure помогает строить проекции, сечения и развёртки по размерам детали. Можно разобрать построение по шагам, покрутить модель и распечатать лист для обводки.
+Epure is an offline engineering drawing app for Windows. Enter a part's dimensions or trace two views to build orthographic projections, sections and surface developments. Rotate the model in 3D, follow the compass-and-straightedge construction, or print a light guide for drawing by hand.
 
-**Скачать для Windows x64** — в разделе **Releases** откройте `v1.0.0-beta.1`, скачайте `Epure-1.0.0-beta.1-Windows-x64.zip` и распакуйте архив целиком.
+[Download for Windows x64](https://github.com/kiran-why/Epure/releases) · [First drawing](#your-first-drawing) · [Sketch tools](#sketch-tools) · [Printing and export](#printing-and-export) · [Examples](#example-files) · [Build from source](#build-from-source)
 
-**Это бета.** Начните с готового задания или шаблона в «Своих параметрах». В «С нуля» сложные контуры и вырезы иногда приходится править вручную. Часть размеров восстановлена по фотографиям. Перед печатью сверьте диаметры, расстояния и масштаб с раздаткой. Если нашли ошибку, приложите к сообщению номер варианта, задание, введённые размеры и снимок экрана без личных данных.
+![Three linked views of a cone intersecting a cylinder, with numbered points and construction lines in Epure](assets/epure.png)
 
-Откройте **Epure.exe** в Windows 10 или 11 x64. Если Windows сообщает об отсутствии WebView2, установите [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Дальше приложение работает без интернета. Переключатель RU / EN меняет язык интерфейса.
+## Install
 
-![Три проекции пересечения конуса и цилиндра, опорные точки и линии связи в Epure](assets/epure.png)
+1. In [Releases](https://github.com/kiran-why/Epure/releases), open **Epure 1.0 Beta** (`v1.0.0-beta.1`) and download `Epure-1.0.0-beta.1-Windows-x64.zip`.
+2. Extract the entire ZIP and run **Epure.exe** on Windows 10 or 11 x64. If Windows reports a missing runtime, install [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+3. Select **EN** in the upper-right corner for English or **RU** for Russian. Once the runtime is installed, Epure works offline.
 
-## Как начать
+> **Beta limitations**
+>
+> Start with a supplied exercise or a template under **Your dimensions**. Complex outlines and cuts in **Start fresh** may need manual correction. Some dimensions were estimated from photos. Check diameters, distances and print scale against your handout before submitting a drawing. See [Known assumptions](#known-assumptions) for details.
 
-- **Варианты** содержат 33 листа по шести вариантам №4, 9, 13, 15, 21 и 24. При первом запуске выбран №9. В альбоме 1 находятся построения, в альбоме 2 детали. Некоторые варианты неполные, нумерация сохранена по раздаткам.
-- **Свои параметры** открывают шаблоны для другой таблицы координат, сечений, вырезов, пересечений, развёрток и деталей. Вводите размеры в миллиметрах через точку или запятую. Кнопка **Вставить таблицу** принимает данные из Excel.
-- **С нуля** открывает сетку. Выберите инструмент и рисуйте прямо на нужном виде. Точки можно задать мышью или числами. Проекции и видимость рёбер пересчитываются при изменении модели.
-- В **Параметрах** можно перемещать точки на чертеже. Кнопка с четырьмя узлами показывает доступные точки. Для точной настройки удерживайте Shift. При ошибке остаётся последний корректный чертёж.
-- **Ход решения** показывает порядок работы с циркулем и линейкой. В **3D** поверните тело мышью. Ползунок «Срез» служит для просмотра внутреннего устройства.
-- В **Фото** измеряйте размеры по отрезку известной длины. В «С нуля» можно перенести замкнутый контур со снимка и уточнить его размеры. Сверьте внутреннее устройство, поскольку одинаковые внешние контуры могут соответствовать разным деталям. Ваше подключённое фото в JSON не записывается.
-- Логотип возвращает к списку. **Продолжить** открывает последнее задание. На компьютере автоматически сохраняются последние корректные параметры каждого листа. Для нескольких версий используйте Ctrl+S и разные имена.
+## Your first drawing
 
-### Проекции и координаты
+1. Open **Variants** and select your handout number. Epure starts on Variant 9. The catalogue has 33 sheets across Variants 4, 9, 13, 15, 21 and 24. Album 1 covers geometric constructions and Album 2 covers machine parts. Gaps in the numbering match the available handouts.
+2. Choose a sheet and open **Parameters**. Enter dimensions in millimetres using a decimal point or comma. To work from your own measurements, choose a template under **Your dimensions**. **Paste table** accepts coordinates copied from Excel.
+3. Check the result in **Drawing**. The four-node button reveals draggable points. Hold **Shift** for finer adjustments. If an edit produces invalid geometry, the last valid drawing stays visible.
+4. Open **Construction** to follow the drawing steps. In **3D**, drag to rotate the model and use the **Cut** slider to inspect the interior.
+5. Open **Sheet**, check the paper size and scale, then select **PDF**. To save an editable project, press **Ctrl+S** and choose a JSON file.
 
-Задание 1.1 строит три проекции пирамиды. Задание 1.2 строит изометрию на отдельном листе. У них общая таблица ABCD. Изменение, сброс и загрузка координат влияют на оба листа. Штамп и настройки печати сохраняются раздельно.
+Click the Epure logo to return to the catalogue. **Continue** reopens the last exercise. Epure automatically saves the last valid settings for each sheet on this computer. Save separate JSON files to keep multiple revisions.
 
-На эпюре и сетке от O ось X идёт влево, Z вверх, Y вниз и вправо. Глубина переносится по прямой под 45°. Вершина A на плане обозначается A₁, спереди A₂, слева A₃. Штрих различает пространственные точки. Например, на сфере одному номеру 3 спереди соответствуют 3 и 3′ на плане. При совпадении проекций скрытая точка стоит в скобках. При касании парная точка не дублируется.
+### Projections and point labels
 
-Эскизы из версии 1.2 сохраняют введённые значения. С учётом нового направления X фигура может выглядеть зеркально относительно старого экрана. В специальных шаблонах местные смещения задаются от центра по подсказке у параметров.
+Exercise 1.1 draws the pyramid in three orthographic views. Exercise 1.2 draws its isometric view on a separate sheet. Both use the same coordinate table for vertices A, B, C and D. Editing, resetting or loading coordinates affects both sheets. Each keeps its own title block and print settings.
 
-### Как построить три вида на одном поле
+On the drawing and the sketch grid, positive X points left and positive Z points up. Positive Y points down in the top view and right in the left view. The 45° line transfers depth between those views.
 
-1. Откройте **С нуля → По видам**. Новый эскиз начинается на **Спереди XZ**, вверху слева. Название рабочего вида выделено белым. Наведите мышь на другой вид. Пунктир и цифры покажут, куда попадёт первая точка. Щелчок поставит её и сменит рабочий вид. У самой оси рисование продолжается на текущем виде.
-2. Начертите внешний силуэт. У прямоугольника задайте два противоположных угла. У контура расставьте вершины по порядку, последняя соединяется с первой автоматически. Точные координаты можно вставить из таблицы. Shift позволяет ставить точки между делениями.
-3. Начните план внизу слева либо профиль вверху справа. При прямом переходе мышью сохраняется выбранный инструмент. Кнопка **Второй вид** тоже доступна. Пунктир переносит общие размеры, глубина поворачивает на 45°. Если план и фасад начерчены в разных масштабах, программа совмещает общую ось с первым видом. **Точно по вводу** требует совпадения общих размеров.
-4. Выберите **Сквозной вырез**, затем вид и тип выреза. Для глухого паза укажите сторону и глубину. Для встречных пазов выберите **Два паза с перемычкой**, задайте ширину полосы посередине и начертите один профиль. Новые отверстия добавляйте кнопкой **Ещё один вырез**. Если вырез ещё не попал на деталь или срезает её целиком, он останется черновиком. Подвиньте точки или измените деталь. Профиль применится, когда начнёт пересекать материал. В JSON сохраняются и черновики.
-5. Для проверки вспомогательных линий и точек на сетке включите **Построения**. Кнопка **Три проекции** открывает печатный чертёж. В **3D** проверьте, где остался материал. Для наклонного сечения есть отдельный инструмент.
+| View | Position on the grid | Plane | Projection of vertex A |
+| --- | --- | --- | --- |
+| Front | Upper left | XZ | A₂ |
+| Top (plan) | Lower left | XY | A₁ |
+| Left | Upper right | YZ | A₃ |
 
-При обводке многоугольника точки остаются там, где вы их поставили. Если общая ось ещё не совпала, серый пунктир показывает предварительное совмещение. Если линия замыкания пересекает контур, продолжайте ставить вершины вдоль границы. Когда контур можно будет замкнуть, объём появится снова.
+A subscript identifies the view. A prime distinguishes separate points in space. For example, two points on a sphere may coincide as **3** in the front view and appear as **3** and **3′** in the top view. When projections coincide, parentheses mark the hidden point. At a tangent, Epure draws a single point.
 
-По двум силуэтам возможны разные тела. Автоматический режим распознаёт, в частности, сферу по окружностям и конус по основанию и треугольнику. В режиме **Общий объём** остаётся материал, согласованный с заданными силуэтами. Внутреннее устройство уточняйте вырезами и сечениями. Во время рисования сетка и масштаб закреплены. Если после добавления фигуры часть чертежа оказалась за границей вида, нажмите **0**. Программа впишет три вида, выделит место для отрицательных координат и согласует обе шкалы Y и подложку.
+Older sketches retain their numeric coordinates. A sketch made in a build where X pointed right can appear mirrored. In part templates, follow the field hints for offsets measured from the local centre.
 
-### Обводка фотографии
+## Sketch tools
 
-1. Выберите рабочий вид и нажмите **Фото на сетку**. Подойдут JPEG, PNG и WebP до 25 МБ. На снимке отметьте концы известного отрезка, нажмите **На сетку** и укажите длину в миллиметрах. Задайте координаты первой точки. Горизонталь или вертикаль исправит поворот снимка.
-2. Нажмите **Наложить на сетку → Обвести по фото**. Выделите рамкой одну фигуру с небольшим полем. Текст и соседние виды оставьте снаружи. Колесо приближает фото, правая кнопка сдвигает его.
-3. Сверьте контур справа. При необходимости измените чувствительность или выберите круг, ромб, прямоугольник либо произвольный контур. Введите размеры из условия и нажмите **Перенести на сетку**.
-4. Для другого вида нажмите **Второй вид → Обвести с того же фото**. Масштаб сохранится. При сильном искажении перспективы откалибруйте фото отдельно. Сложный контур можно обвести вручную. Alt и левая кнопка двигают подложку.
+Choose **Start fresh** to draw directly on the grid. Use **From views** when the handout gives projections, or **Shapes** to build the part from solids.
 
-Обводка извлекает один внешний замкнутый контур за раз. Пазы, отверстия и размеры требуют отдельной проверки. Если на снимке есть штриховка, рукописные пометки или разрывы линий, сравните результат с бумагой. Обработка идёт на компьютере, в JSON и PDF сохраняется геометрия.
+### Build three projections from two views
 
-### Точки и обозначения
+1. Open **Start fresh → From views**. A new sketch starts in **Front XZ**. Hover over another view to preview the first point and its coordinates. Click to place the point and activate that view in one action. Close to an axis, the current view stays active.
+2. Draw the outer silhouette. For a rectangle, select opposite corners. For a polygon, place the vertices in order. The last vertex connects to the first automatically. You can paste exact coordinates from a table or hold **Shift** to draw between grid marks.
+3. Move to **Top XY** or **Left YZ**. The current tool stays selected. You can also use **Second view**. Dashed lines transfer shared dimensions. If the views have different scales, Epure aligns the shared dimension to the first view. Choose **Exact input** to require matching dimensions.
+4. Choose **Through cut**, then the view and cut type. For a blind recess, set the side and depth. For **Opposed notches**, specify the thickness of the central web and draw the profile once. Use **Another cut** for additional openings.
+5. Turn on **Constructions** to inspect points and auxiliary lines. Select **Three projections** for the printable drawing. Check the remaining material in **3D**.
 
-- После построения нажмите **Точки**. Варианты **Ближняя**, **Дальняя** и **Пара** определяют, какую поверхность взять по направлению взгляда. Нажмите на материал или кромку. Повторный щелчок по совпавшим точкам меняет выбранную.
-- Перетащите точку, чтобы увидеть её перенос на два других вида. Shift отключает притяжение к кромке. Delete удаляет выбранную точку, **Вернуть авто** убирает ручные изменения, Esc возвращает к работе с фигурой. Введённые точки и исключения сохраняются в проекте.
-- В готовом задании со сферой вершина меняет форму выреза. Промежуточную точку можно двигать вдоль её стороны без изменения детали. Для плотных групп пользуйтесь увеличением и режимом **Разнести по видам**.
-- Для подходящих задач кнопка **Редактировать в «С нуля»** создаёт копию с текущими размерами. Если в редакторе уже был эскиз, его можно сохранить перед переносом. Ctrl+Z сразу после открытия вернёт предыдущий эскиз.
+A cut that misses the part or removes it entirely stays in the project as a draft. Move the profile or adjust the part until the cut intersects the material. Drafts are saved in JSON.
 
-### Своя фигура
+While you trace a polygon, the vertices stay where you place them. Grey dashed lines preview alignment. If the closing segment crosses another edge, keep adding vertices along the outline. The solid reappears when the polygon can close cleanly.
 
-В **С нуля → Фигуры** начните на нужном виде. Вверху слева находится вид спереди XZ, внизу слева вид сверху XY, вверху справа вид слева YZ. Наведите мышь на значок инструмента, чтобы увидеть его название.
+**Two silhouettes can describe more than one solid.** Automatic mode recognises some common combinations, such as two circles for a sphere or a circular base and a triangle for a cone. **Common volume** keeps the material consistent with both silhouettes. Use cuts to define openings and sections to check the result.
 
-**Как поставить вторую фигуру.** Начертите прямоугольник спереди, задайте начало по Y равным 10 и глубину 30 мм. Выберите сферу и поставьте её центр на том же виде. Пока вы подбираете радиус, две соседние проекции показывают будущий контур пунктиром. По умолчанию центр встанет посередине детали на Y = 25 мм. Для следующего выдавливания программа предложит начало и глубину детали. Чтобы изменить только положение по Y, перетащите стрелку в центре сферы на плане или на виде слева. Контур спереди останется на месте. Значение также можно ввести в поле **Центр по Y**. Ctrl+Z отменяет один жест целиком. Откройте `projects/sketch-pair.json` через Ctrl+O, чтобы попробовать это на готовом примере.
+The grid and zoom stay fixed while you draw. Press **0** to fit all three views, including negative coordinates, both Y scales and the photo overlay.
 
-На сетке выбранная фигура светлая, предыдущая деталь серая. **Построения** показывает результат операции с точками и вспомогательными линиями. Для их вывода на печать используйте переключатели во вкладке **Лист**.
+### Trace a photo
 
-- В первой строке находятся сфера, полусфера, эллипсоид, цилиндр, конус и усечённый конус.
-- Во второй строке есть параллелепипед, призма, пирамида, тор, труба и тело вращения. Для вращения задайте замкнутый профиль по одну сторону от оси. Профиль на XZ вращается вокруг линии, параллельной Z.
-- В третьей строке выберите контур, ломаную, прямоугольник, окружность, эллипс или дугу. Для плоского замкнутого контура оставьте глубину 0. Для выдавливания задайте положительную или отрицательную глубину.
-- Двумя щелчками или одной протяжкой задайте центр и радиус, у прямоугольника противоположные углы. Можно нажать **Построить в центре** или ввести радиус с клавиатуры. Точка 1 перемещает центр, точка 2 задаёт радиус.
-- После размещения фигуры нажмите значок следующей. Выберите **Добавить**, **Вычесть** или **Оставить пересечение**. Предыдущие фигуры доступны в списке. В одном эскизе помещается до 16 контуров. Правая кнопка мыши сдвигает сетку. Колесо меняет масштаб.
+In **Photo**, use the ruler to measure a known segment, then choose **Set length** to calibrate the image. Measurements from a perspective photo are approximate. To bring an outline into a sketch, follow these steps.
 
-#### Две пересекающиеся поверхности
+1. In **Start fresh**, select a view and choose **Photo on grid**. Open a JPEG, PNG or WebP image up to 25 MB. Mark both ends of a known segment and select **To grid**. Enter the length in millimetres and the coordinates of the first point. Choose **Horizontal** or **Vertical** to correct rotation.
+2. Select **Apply to grid → Trace from photo**. Drag a box around one silhouette with a small margin. Keep text and neighbouring views outside the box. Use the wheel to zoom and right-drag to pan.
+3. Check the preview on the right. Adjust sensitivity or select a circle, diamond, rectangle or custom outline. Enter the dimensions from the handout and choose **Place on grid**.
+4. For the next view, choose **Second view → Trace from the same photo**. Epure keeps the scale. Recalibrate each view separately if perspective distortion is significant. To trace manually, hold **Alt** and drag with the left mouse button to move the overlay.
 
-У конуса, цилиндра и усечённого конуса в разделе **Наклон оси** можно сместить верхнее основание или вершину. Если фигуры пересекаются, включите **Построения**. У пары с круговыми сечениями на промежуточных уровнях появятся окружности и точки пересечения. Плотность регулируется в поле **Интервалы сечений**. Включите **Точки** и перетащите промежуточную точку на линии пересечения. Обе точки одной пары и вспомогательные окружности изменятся вместе. Крайние точки касания определяются геометрией.
+Epure extracts one closed outer outline at a time. Check slots, holes and dimensions separately, especially if the photo contains hatching, handwritten notes or gaps. Processing takes place locally. JSON projects and PDF exports contain the geometry without the source photo.
 
-У поверхностей с разными направлениями осей и у пар с гранёными телами программа находит общие кромки по объёмной модели. У таких сечений есть погрешность, зависящая от разбиения криволинейных поверхностей.
+### Place and edit points
 
-#### Развёртка из эскиза
+- Select **Points**. Choose **Near**, **Far** or **Pair** to pick surfaces along the viewing direction. Click the material or an edge. Click repeatedly to cycle through coincident points.
+- Drag a point to see its projections move in the other two views. Hold **Shift** to disable edge snapping. **Delete** removes the selected point, **Reset points** restores automatic points and **Esc** returns to shape editing. The project remembers manual points and exclusions.
+- In the sphere exercise, dragging a vertex changes the cut. Dragging an intermediate point along an edge leaves the part unchanged. Zoom in or choose **Spread across views** for crowded labels.
+- In supported exercises, **Edit in Start fresh** creates a copy using the current dimensions. You can save an existing sketch before replacing it. Press **Ctrl+Z** immediately after the transfer to restore the previous sketch.
 
-1. Постройте прямой круговой конус или цилиндр. Подойдёт и тело, полученное из двух внешних видов.
-2. Нажмите **Сечение по двум точкам** и проведите прямую поперёк оси через все образующие. Для конуса сохраните часть с основанием. В режиме **Только сечение** на развёртке показана часть от основания до среза, в 3D останется исходное тело.
-3. Нажмите **Развёртка**. Выберите число делений и способ переноса. Число делений, линия среза и выбор листа сохраняются в проекте. Нажмите **Три проекции**, чтобы вернуться к видам и сечению А–А.
+### Combine shapes
 
-#### Пример с наклонным сечением сферы
+Open **Start fresh → Shapes** and choose a view. Hover over a tool to see its name.
 
-1. На XY выберите **Сфера**, оставьте Z равным 0, введите радиус 40 и нажмите Enter.
-2. Выберите **Цилиндр → Вычесть**, укажите начало по Z −45, высоту 90 и радиус 12. Получится сквозное отверстие Ø24.
-3. Нажмите **Сечение по двум точкам**. На XZ проведите линию от (45, −15) до (−45, 15). Плоскость пройдёт через эту прямую перпендикулярно выбранному виду.
-4. На чертеже появится вынесенное сечение А–А в масштабе проекций. В режиме **Только сечение** исходное тело сохраняется целиком. Чтобы отсечь часть тела в проекциях, 3D и STL, выберите сторону. Лево и право определяются по направлению от точки 1 к точке 2. Секущие применяются после операций с объёмными телами.
-
-Проекты `sketch-sphere.json`, `sketch-section.json` и `sketch-half.json` показывают эту последовательность. Примеры детали вращения и пластины находятся в `sketch-revolve.json` и `sketch-plate.json`.
-
-### Титульный лист
-
-Рядом с названием альбома нажмите **Титульный лист**. Введите вуз, кафедру, заголовок, тему, подписи, группу, фамилии и год. При первом открытии редактор берёт группу и фамилии из последних настроек штампа. Пустые строки можно дописать от руки. Тема второго альбома предложена как редактируемый текст.
-
-Исходный формат А3, высота прописных букв 20 мм, наклон 75°. Тонкое начертание сделано по присланному образцу. Для типов А и Б использованы размеры и толщина штриха из таблиц ГОСТ 2.304-81. Буквы выполнены отдельными линиями. Разлиновка отмечает высоту, наклон и середину рамки. Высота длинных строк уменьшается автоматически.
-
-В редакторе кнопка **PDF** сохраняет титульник отдельным файлом. Флажок **Включать в PDF альбома** добавляет его перед листами соответствующего альбома при экспорте с главной. Для каждого альбома настройки общие для всех вариантов на этом устройстве.
-
-### Развёртка
-
-В задании 5 варианта №9 или №21 либо в **Свои параметры → Развёртка** выберите тело. Задайте диаметр основания, полную высоту, угол среза и расстояние от вершины угла до оси по основанию. При отрицательном угле сторона отсчёта меняется. Для горизонтального среза выберите **Высота среза** и введите радиус и отметку на оси. При смене способа ввода положение секущей сохраняется. Для учебного построения переносят хорды циркулем. Второй способ переносит длину дуги без припусков.
-
-## Печать и файлы
-
-- В **Листе** выберите А4, А3 или А2. Настройте рамку. В режиме **По альбому** первый альбом получает пустой штамп, второй — заполненный. Доступны ручной выбор штампа, одна рамка или лист без рамки. Проверьте фактический масштаб. Для маленькой фигуры редактор подбирает увеличение.
-- В режиме **Для обводки** толщина линий 0,12 мм, начальная насыщенность 42%. Печатайте в натуральный размер при 100% без подгонки и колонтитулов.
-- Снимите **Печатать линии связи**, чтобы убрать тонкие линии переноса из предпросмотра, PDF, SVG и PNG. Флажок **Печатать доп. построения** управляет вспомогательными линиями. Рабочий чертёж сохраняет оба слоя.
-- **Применить ко всему варианту** переносит формат, настройки печати, ФИО и группу. У каждого листа остаются свои масштаб, обозначение и рабочие слои. Кнопка PDF у названия альбома выводит все его листы с текущими настройками.
-- Стрелка у PDF открывает экспорт. Векторный SVG и PNG 300 dpi повторяют лист. В DXF геометрия записывается в миллиметрах 1:1 по рабочим слоям. Для объёмных моделей доступен STL. Экспортируется полное решение независимо от открытого шага.
-
-| Клавиши | Действие |
+| Toolbar row | Tools |
 | --- | --- |
-| F11 | Развернуть окно на весь экран или восстановить размер |
-| F / Esc | Скрыть панели или вернуть их. В полноэкранном режиме Esc сначала выходит из него |
-| F1 | Открыть справку |
-| 1, 2, 3, 4 | Чертёж, 3D, фото, эскиз при наличии |
-| Ctrl+O / Ctrl+S | Открыть или сохранить JSON |
-| Ctrl+Z / Ctrl+Y | Отменить или повторить изменение |
-| Ctrl+P | Печать |
+| 1 | Sphere, hemisphere, ellipsoid, cylinder, cone, truncated cone |
+| 2 | Box, prism, pyramid, torus, tube, solid of revolution |
+| 3 | Closed profile, polyline, rectangle, circle, ellipse, arc |
 
-## Готовые материалы
+Use two clicks or one drag to set the centre and radius, or the opposite corners of a rectangle. You can also choose **Place at origin** or type a radius. For a circle, point 1 moves the centre and point 2 sets the radius.
 
-В архиве папки `pdf`, `projects`, `svg` и `dxf` лежат рядом с программой. В рабочей папке они находятся в `output`. Здесь сохранены исходные размеры. После правок выгрузите новый файл из приложения.
+Leave the depth at zero for a flat closed profile. Enter a positive or negative depth to extrude it. For a solid of revolution, draw a closed profile on one side of the axis. A profile on XZ rotates around a line parallel to Z.
 
-| Файл | Содержание |
+To add another shape, select its icon and choose **Add**, **Subtract** or **Intersect**. Use the list to revisit earlier shapes. Each sketch holds up to 16 contours. Right-drag to pan and scroll to zoom.
+
+The selected shape appears bright and the previous part appears grey. **Constructions** shows the result with points and auxiliary lines. Use **Sheet** to choose which lines to print.
+
+#### Example — position a sphere on an existing part
+
+Open `projects/sketch-pair.json` with **Ctrl+O** or try the following steps.
+
+1. Draw a rectangle in the front view. Set **Start on Y** to 10 mm and **Depth** to 30 mm.
+2. Choose **Sphere** and place the centre in the same view. As you adjust the radius, dashed outlines preview the sphere in the two adjacent views.
+3. The part extends from Y = 10 to Y = 40 mm, so the sphere initially sits halfway through it at Y = 25 mm. To change only its depth, drag the centre arrow in the top or left view, or enter **Centre on Y**. The front outline stays in place.
+
+The next extrusion inherits the part's starting position and depth. **Ctrl+Z** undoes an entire drag in one step.
+
+### Intersect two surfaces
+
+For a cone, cylinder or truncated cone, **Axis tilt** offsets the apex or upper base. Enable **Constructions** to inspect the intersection. If both surfaces have circular sections at intermediate heights, Epure draws the auxiliary circles and their intersection points.
+
+Change **Section intervals** to adjust the number of levels. In **Points**, drag an intermediate point along the intersection curve. The paired points and auxiliary circles move together. The geometry fixes the end points at tangencies.
+
+For solids with differently oriented axes or flat faces, Epure finds shared edges from the 3D mesh. The approximation of curved surfaces depends on mesh resolution.
+
+### Cut an inclined section through a sphere
+
+1. On XY, choose **Sphere**, leave Z at 0, enter a radius of 40 mm and press **Enter**.
+2. Choose **Cylinder → Subtract**. Set the start on Z to −45 mm, the height to 90 mm and the radius to 12 mm. This creates a through hole of Ø24 mm.
+3. Choose **Two-point section**. On XZ, draw a line from (45, −15) to (−45, 15). The cutting plane passes through the line perpendicular to the selected view.
+4. The drawing shows the removed section A–A at the same scale as the views. **Section only** keeps the whole model. To remove material in the projections, 3D view and STL export, choose which side to keep. Left and right follow the direction from point 1 to point 2. Epure applies cutting planes after the solid operations.
+
+The files `sketch-sphere.json`, `sketch-section.json` and `sketch-half.json` in `projects/` illustrate these stages. For other examples, open `sketch-revolve.json` or `sketch-plate.json`.
+
+## Surface developments
+
+### From a sketch
+
+1. Build a right circular cone or cylinder, either with **Shapes** or from two silhouettes.
+2. Select **Two-point section** and draw a line across the axis that crosses every generator. For a cone, keep the portion with the base. In **Section only**, the development covers the surface from the base to the cut while the 3D model remains whole.
+3. Select **Development** and choose the number of divisions and the transfer method. Epure saves these settings, the cut line and the selected sheet. Choose **Three projections** to return to the views and section A–A.
+
+### From handout dimensions
+
+Open Exercise 5 in Variant 9 or 21, or choose **Your dimensions → Development**. Select the solid, then enter the base diameter, full height, cut angle and distance from the angle vertex to the axis along the base. A negative angle changes the side from which the distance is measured.
+
+For a horizontal cut, select **Cut height** and enter the radius and height on the axis. Switching input methods preserves the cutting plane. Use **Compass chord** to step off chords by hand or **Arc length** to transfer the developed length without allowances.
+
+## Title pages
+
+Select **Title page** beside an album name. Fill in the institution, department, heading, subject, signature labels, group, names and year. On first use, the editor copies the group and names from the most recent title block. Leave fields blank to fill them in by hand. The suggested subject for Album 2 is editable.
+
+The default sheet is A3 with 20 mm capitals and a 75° slant. The light lettering follows the sample sheet. Type A and Type B use the proportions and stroke widths in GOST 2.304-81. Letters consist of individual strokes. Ruling marks letter height, slant and the centre of the frame. Long lines shrink to fit.
+
+**PDF** saves the title page separately. Select **Include in PDF for album** to prepend it when exporting that album from the catalogue. Each album shares its title-page settings across variants on this device.
+
+## Printing and export
+
+- **Paper and frame.** In **Sheet**, choose A4, A3 or A2. **By album** gives Album 1 a blank title block and Album 2 a filled one. You can also select the block manually, keep only the border or omit the frame. Check the displayed scale, since Epure can enlarge small parts or reduce a drawing to fit.
+- **Tracing.** **For tracing** uses 0.12 mm lines at 42% ink density by default. Print at actual size (100%) with page fitting, headers and footers disabled. On a 1:1 sheet, verify a known length with a ruler.
+- **Line visibility.** Clear **Print projectors** to hide thin projection lines in the preview, PDF, SVG and PNG. **Print auxiliary constructions** controls construction geometry separately. Both layers remain available in the editor.
+- **Batch export.** **Apply to this variant** copies the paper size, print settings, names and group. Each sheet keeps its scale, designation and working layers. The PDF button beside an album exports all its sheets with their current settings.
+
+Click the arrow beside **PDF** for additional formats. Exports include the complete solution, even when you are viewing an intermediate construction step.
+
+| Format | Contents |
 | --- | --- |
-| `Epure-09.pdf` | Вариант №9, шесть листов построений и три листа деталей |
-| `Epure-09-Review.pdf` | Разбор размеров трёх деталей второго альбома и сечения А–А |
-| `Epure-09-2-1-AA.pdf` | Сечение А–А с контрольным отрезком 50 мм |
-| `Epure-15-Album-2.pdf` | Вариант №15, две детали второго альбома |
-| `Epure-Housing.pdf` | Корпус с полостью из «Своих параметров» |
-| `Epure-09-trace-no-guides.pdf` | Обводка без линий связи с сохранёнными дополнительными построениями |
-| `Epure-09-Sketch.pdf` | Задания 2–5 из №9 в редакторе, проекты от `sketch-09-2.json` до `sketch-09-5.json` |
-| `Epure-Intersections.pdf` | Пересечения тел из заданий 4 вариантов №9, 15, 21 и 24 |
-| `Epure-Views.pdf` | Построение по двум видам, сквозной вырез, конус и сфера |
-| `Epure-Sketch.pdf` | Восемь примеров для самостоятельного редактирования |
-| `Epure-21.pdf` | Вариант №21, шесть листов с отдельной изометрией |
-| `Epure-Title-1.pdf`, `Epure-Title-2.pdf` | Титульники без фамилий и группы |
-| `Epure-Title-1-ruled-trace.pdf` | Тонкие линии с разлиновкой |
-| `Epure-Section.pdf` | Наклонное сечение сферы с отверстием и отсечение половины |
-| `Epure.pdf` | 33 листа в порядке номеров вариантов |
+| PDF | A printable sheet or an album |
+| SVG, PNG | The sheet as vector artwork or a 300 dpi image |
+| DXF | Geometry in millimetres at 1:1, using the working layers |
+| STL | The 3D mesh for solid models |
+| JSON | An editable project, including draft cuts and manual point edits |
 
-## Что проверить перед сдачей
+### Keyboard shortcuts
 
-- В №9, 15 и 21 внутри таблицы напечатано «5». Принят номер в заголовке и координаты с того же фото.
-- В №21 размеры призмы и цилиндра с вырезом оценены по пропорциям. В задаче 4 читаются диаметры 50 и 25 мм. Общая высота 40 мм принята по рисунку и редактируется.
-- В №9 размеры пазов оценены по пометкам, для встречных пазов принята перемычка 5 мм. У деталей второго альбома размеры по фото приблизительные.
-- В задании 5 вариантов №9 и 21 размеры отсутствуют. По тетради приняты диаметр 80 мм, угол 40°, расстояние до оси 70 мм и высота 80 мм. Высота написана неразборчиво. У цилиндра с этими параметрами срез поднимается выше 80 мм. При переключении исходного конуса на цилиндр высота меняется на 100 мм.
-- У №15 в задании 4 нет плана. Форму основания можно изменить. У вилки №13 при 62 мм между осями и угле 30° длина получается 119,69 мм. Если за основу взять 125 мм, программа пересчитает расстояние. Обозначение ступенчатого валика №4 предварительное.
-- Сечения составных криволинейных тел вычисляются с конечной точностью сетки. Для продольного разреза ребра жёсткости используйте соответствующий шаблон детали. В общем конструкторе штрихуется весь пересечённый материал.
+| Keys | Action |
+| --- | --- |
+| F11 | Toggle full screen |
+| F / Esc | Hide or restore panels. In full screen, Esc exits full screen first |
+| F1 | Open help |
+| 1 / 2 / 3 / 4 | Switch to Drawing, 3D, Photo or Sketch when available |
+| 0 | Fit the drawing or the three sketch views |
+| Ctrl+O / Ctrl+S | Open or save a JSON project |
+| Ctrl+Z / Ctrl+Y | Undo or redo |
+| Ctrl+P | Print |
 
-## Материалы и сборка
+## Example files
 
-В публичной сборке нет исходных фотографий студентов и раздаток. Можно загрузить свой снимок во вкладке «Фото». Для работы программы достаточно EXE с установленным WebView2.
+The Windows ZIP includes `pdf/`, `projects/`, `svg/` and `dxf/` alongside `Epure.exe`. In a source build, these folders appear under `output/` after you run the sheet generator. The examples use the original dimensions. Export new files after changing any values.
 
-Знак Epure набран в [Patorjk, Crimson, TheDraw](https://patorjk.com/software/taag/#p=display&f=Crimson&t=Epure&x=none&v=4&h=4&w=80&we=false&ft=thedraw) с отключённым Color. На чертежах используется [OpenGOST](https://github.com/ingenium-am/open-gost-arm). Лицензии зависимостей находятся в `licenses`.
+| File in `pdf/` | Contents |
+| --- | --- |
+| `Epure.pdf` | All 33 exercise sheets in variant order |
+| `Epure-09.pdf` | Six construction sheets and three part drawings for Variant 9 |
+| `Epure-09-Review.pdf` | Dimensioning notes for the three parts in Album 2 and section A–A |
+| `Epure-09-2-1-AA.pdf` | Section A–A with a 50 mm scale check |
+| `Epure-09-trace-no-guides.pdf` | Tracing sheets with projectors hidden and auxiliary constructions visible |
+| `Epure-09-Sketch.pdf` | Exercises 2–5, with projects `sketch-09-2.json` through `sketch-09-5.json` |
+| `Epure-15-Album-2.pdf` | Two part drawings for Variant 15 |
+| `Epure-21.pdf` | Six sheets including a separate isometric drawing |
+| `Epure-Housing.pdf` | A housing with a cavity from Your dimensions |
+| `Epure-Intersections.pdf` | Exercise 4 from Variants 9, 15, 21 and 24 |
+| `Epure-Views.pdf` | Two-view construction, through cut, cone and sphere |
+| `Epure-Sketch.pdf` | Eight examples with editable projects |
+| `Epure-Section.pdf` | An inclined section of a drilled sphere and a cutaway |
+| `Epure-Title-1.pdf`, `Epure-Title-2.pdf` | Title pages with blank names and group fields |
+| `Epure-Title-1-ruled-trace.pdf` | A light title page with lettering guides |
 
-Для разработки на Windows нужны Node.js с поддержкой запуска TypeScript (проверено на 26.x) и компилятор .NET Framework x64. Для первой сборки нужен доступ к npm и NuGet. В PowerShell выполните команды по порядку.
+## Known assumptions
 
-```powershell
-npm.cmd ci
-npm.cmd run check
-npm.cmd run language
-npm.cmd test
-npm.cmd run check:print
-$env:EPURE_PUBLIC = '1'
-npm.cmd run windows
-npm.cmd run sheets
+Check these values against your handout before printing. The layout check can detect overlapping labels, but it cannot verify a measurement taken from a photograph.
+
+- **Variants 9, 15 and 21.** The coordinate table shows “5” inside it. Epure uses the variant number in the heading and the coordinates from the same photo.
+- **Variant 9.** Notch dimensions were estimated from annotations. The opposed notches assume a 5 mm web. Several dimensions in Album 2 are approximate.
+- **Variant 21.** The prism and cut cylinder use estimated proportions. In Exercise 4, the diameters are 50 and 25 mm. The 40 mm overall height is an editable estimate.
+- **Exercise 5, Variants 9 and 21.** The handouts omit dimensions. The defaults come from a notebook example with an 80 mm diameter, a 40° angle, a 70 mm distance to the axis and an assumed height of 80 mm. The handwritten height is unclear. With these values the cut rises above an 80 mm cylinder, so changing the default cone to a cylinder sets the height to 100 mm.
+- **Variant 15.** The top view is missing from Exercise 4. You can change the base shape.
+- **Variant 13.** With a centre distance of 62 mm and a 30° angle, the fork length is 119.69 mm. If you specify 125 mm as the overall length, Epure recalculates the centre distance.
+- **Variant 4.** The designation of the stepped shaft is provisional.
+- **Sections.** Mesh resolution limits the precision of sections through compound curved solids. For a longitudinal section through a stiffening rib, use the matching part template. The general sketch editor hatches all material crossed by the cutting plane.
+
+To [report an issue](https://github.com/kiran-why/Epure/issues), include the variant and exercise numbers, dimensions, expected result and a screenshot with personal details removed.
+
+## Build from source
+
+The Windows build requires Node.js with native TypeScript support (tested with Node.js 26.x) and the 64-bit .NET Framework compiler. The first build needs access to npm and NuGet. Run these commands from the project root in **Git Bash**.
+
+```bash
+npm ci
+npm run check
+npm run language
+npm test
+npm run check:print
+EPURE_PUBLIC=1 npm run windows
+npm run sheets
 ```
 
-`EPURE_PUBLIC=1` исключает фотографии даже при наличии локальной папки `Материалы`. Сборка создаёт `Epure.exe` рядом с `package.json`, примеры попадают в `output`. Для проверки запустите `Start-Process .\Epure.exe -ArgumentList '--self-test' -Wait -PassThru` и проверьте, что `ExitCode` равен 0. Этот запуск использует отдельный профиль и проверяет в том числе чертежи, 3D, обводку, чтение проектов и выгрузку PDF.
+In **PowerShell**, use `npm.cmd` instead of `npm`. Set `$env:EPURE_PUBLIC = '1'` before running `npm.cmd run windows`.
+
+The build writes `Epure.exe` next to `package.json`. If the executable is in use, the new copy goes to `output/windows/Epure.exe`. The sheet generator writes examples to `output/`.
+
+The public build excludes student photographs and handout scans. Set `EPURE_PUBLIC=1` when building for distribution to exclude local reference photos even if they exist on your computer. Users can still open their own images in **Photo**.
+
+To check a Windows build, run the following in PowerShell. The self-test uses an isolated profile and checks drawing generation, 3D rendering, tracing, project import and PDF export. A successful run returns exit code 0.
+
+```powershell
+$test = Start-Process .\Epure.exe -ArgumentList '--self-test' -Wait -PassThru
+$test.ExitCode
+```
+
+## Credits
+
+The Epure wordmark uses [Crimson in Patorjk's Text to ASCII Art Generator](https://patorjk.com/software/taag/#p=display&f=Crimson&t=Epure&x=none&v=4&h=4&w=80&we=false&ft=thedraw) in TheDraw mode with colour disabled. Drawings use [OpenGOST](https://github.com/ingenium-am/open-gost-arm). Third-party licences and notices are in [licenses/](licenses/).
