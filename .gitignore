@@ -1,0 +1,17 @@
+node_modules/
+tmp/
+.taste-skill/
+*.log
+/output/
+/labs/
+/Материалы/
+/todo.md
+/index.html
+/windows/Epure.ico
+*.exe
+*.zip
+.env
+.env.*
+*.user
+Thumbs.db
+

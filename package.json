@@ -1,0 +1,28 @@
+{
+  "name": "epure",
+  "version": "1.0.0-beta.1",
+  "type": "module",
+  "private": true,
+  "description": "Epure · Локальная мастерская инженерной графики",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "windows": "npm run build && node scripts/icon.mjs && node scripts/windows.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "language": "node scripts/language.mjs",
+    "sheets": "node scripts/sheets.mjs",
+    "check:print": "node scripts/print-check.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "jspdf": "4.2.1",
+    "manifold-3d": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "dxf-parser": "^1.1.2",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}
